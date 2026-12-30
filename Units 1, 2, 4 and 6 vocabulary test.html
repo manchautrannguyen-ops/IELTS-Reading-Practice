@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Units 1, 2, 4 and 6: vocabulary test</title>
+<style>
+:root{
+  --bg:#eef2f1; --card:#fff; --ink:#18302f; --muted:#566b69; --line:#cbd6d4;
+  --accent:#0f6460; --accent-soft:#deeeec; --on-accent:#fff;
+  --good:#1d6b36; --good-soft:#e0f1e4; --bad:#a8322a; --bad-soft:#fae6e3;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#101a1a; --card:#192626; --ink:#e6efee; --muted:#9fb3b0; --line:#3a4c4b;
+  --accent:#74c9c1; --accent-soft:#1f3f3d; --on-accent:#0d1f1e;
+  --good:#86d79c; --good-soft:#1c3a26; --bad:#f2a199; --bad-soft:#452523;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+main{max-width:760px;margin:0 auto;padding:32px 20px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px}
+h1{font:600 32px/1.2 Georgia,serif;margin:0 0 12px;text-wrap:balance}
+h2{font:600 21px/1.3 Georgia,serif;margin:32px 0 12px}
+h1:focus,.sentence:focus{outline:none}
+p{margin:0 0 16px}
+.muted{color:var(--muted)}
+.top{display:flex;justify-content:space-between;gap:16px;margin-bottom:10px;font-size:15px;color:var(--muted)}
+.top b{color:var(--ink)}
+.bars{margin-bottom:20px}
+.bar{display:flex;gap:3px}
+.bar button{flex:1;min-width:0;height:22px;padding:7px 0;border:0;background:none;cursor:pointer}
+.bar button:disabled{cursor:default}
+.bar i{display:block;height:8px;border-radius:3px;background:var(--line)}
+.bar .done i{background:var(--accent)}
+.bar .right i{background:var(--good)}
+.bar .wrong i{background:var(--bad)}
+.bar .here i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.sentence{font:400 25px/1.55 Georgia,serif;margin:0 0 24px}
+.gap{display:inline-block;min-width:4.5em;padding:0 8px;border-bottom:2px solid var(--accent);text-align:center;color:var(--accent);font-weight:600;line-height:1.3}
+.gap.right{color:var(--good);border-color:var(--good)}
+.gap.wrong{color:var(--bad);border-color:var(--bad)}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}
+legend{font-weight:600;padding:0;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 14px;font:inherit;text-align:left;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;cursor:pointer;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{font-weight:700;color:var(--muted);width:1.1em;flex:none}
+.opt[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.opt[aria-pressed=true] .k{color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt .tag{margin-left:auto;font-size:14px;font-weight:600;flex:none}
+.right .tag{color:var(--good)} .wrong .tag{color:var(--bad)}
+.note{min-height:28px;margin:0 0 16px;font-weight:600}
+.note.good{color:var(--good)} .note.bad{color:var(--bad)}
+.row{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.btn{font:600 17px/1 "Segoe UI",system-ui,sans-serif;min-height:48px;padding:0 24px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fields{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:24px 0}
+.fields label{font-weight:600;font-size:15px}
+.fields input{display:block;width:100%;margin-top:6px;height:48px;padding:0 12px;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px}
+.mode{display:flex;gap:12px;padding:10px 0;cursor:pointer}
+.mode input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent);flex:none}
+.mode span{display:block;color:var(--muted);font-size:15px}
+.score{font:600 60px/1 Georgia,serif;margin:16px 0 20px}
+.score small{font-size:28px;color:var(--muted)}
+.miss{list-style:none;padding:0;margin:0}
+.miss li{padding:14px 0;border-top:1px solid var(--line)}
+.miss s{color:var(--bad)} .miss b{color:var(--good)}
+@media(max-width:560px){
+  main{padding:16px 12px 32px}.card{padding:22px 18px}.sentence{font-size:21px}.bar{gap:2px}
+  .opts,.fields{grid-template-columns:1fr}
+}
+@media print{body{background:#fff}.card{border:0;padding:0}.row{display:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// Google Apps Script web app link that receives the scores. If it is empty, no scores are sent.
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwx577aI16BqW-0Wm2toj8EKJE0LTX0hw907_CSrjRA07kwNr6OxHxfVcigPb8Bs1Be/exec";
+// The tab in the Google Sheet where this quiz's scores go. It is created automatically.
+const SHEET_TAB = "Units 1, 2, 4, 6";
+
+const U1 = "Unit 1: Happiness", U2 = "Unit 2: Artificial intelligence", U4 = "Unit 4: Water pollution", U6 = "Unit 6: Traditional vs online learning";
+const LETTERS = "ABCDEFGH";
+// Each gap is ___ ; parts = [options separated by |, correct letter].
+const Q = [
+ [U1,"People who live in ___ often see happiness as closely connected to money, because they struggle to pay for basic needs such as food, housing, and education.",["property|poverty|popularity|privacy","B"]],
+ [U1,"People who are already wealthy pay more attention to things that money cannot buy, such as love, close friendships, and a sense of ___ in life.",["propose|purchase|process|purpose","D"]],
+ [U1,"When sick people are unable to work or take part in daily activities, they realize that good health is more ___ than wealth or success.",["valuable|variable|available|valid","A"]],
+ [U1,"In many Asian cultures, such as in Vietnam, people place a high value on family, so they may feel happy when their family is ___, healthy, and doing well.",["limited|invited|united|uninvited","C"]],
+ [U1,"People in more ___ cultures may connect happiness with personal achievements, such as building a successful career or having the freedom to make their own choices.",["uncharacteristic|individualistic|antagonistic|enthusiastic","B"]],
+ [U1,"Having basic human needs met is a ___ for happiness. People need enough food, clean water, and safe housing before they can think about other aspects of their lives.",["preference|prediction|prescription|prerequisite","D"]],
+ [U1,"People need to have their human ___ upheld, so that they are free to express their opinions, receive an education, and live without fear.",["rights|fights|lights|nights","A"]],
+ [U1,"If people see a large gap between their own income and that of their neighbors, friends, or colleagues, they may feel ___.",["disqualified|dissatisfied|disinfected|distributed","B"]],
+ [U1,"People who live near others in a similar financial situation are more likely to feel ___ about what they have.",["contented|contained|contacted|contested","A"]],
+ [U1,"Once people earn enough to live comfortably and feel financially ___, having more money contributes little to their happiness.",["severe|sincere|secure|secret","C"]],
+ [U1,"Human beings are social ___, so they need to feel loved, supported, and understood by others.",["creators|creatures|credits|craters","B"]],
+ [U1,"People who live in ___ often feel lonely, and over time, this loneliness can lead to stress, anxiety, and even depression.",["isolation|imitation|invitation|inflation","A"]],
+ [U2,"AI can take over ___ mechanical tasks, such as entering data, sorting emails, or answering common customer questions.",["competitive|receptive|repetitive|respective","C"]],
+ [U2,"In factories, AI-powered robots can ___ products, pack goods, and check them for defects for hours without stopping.",["resemble|assemble|tremble|assume","B"]],
+ [U2,"When machines handle time-consuming and boring tasks, workers are ___ up to focus on more creative and meaningful work.",["fired|freed|frozen|fried","B"]],
+ [U2,"Unlike humans, AI systems do not get tired or lose ___ after working for many hours, so they are much less likely to make mistakes.",["concentration|contamination|conversation|consideration","A"]],
+ [U2,"In healthcare, AI-assisted robots can help doctors perform surgery with greater ___.",["provision|permission|precision|pressure","C"]],
+ [U2,"AI can analyze medical images and patient data to help doctors make faster and more accurate ___.",["dialogues|diagnoses|diameters|diseases","B"]],
+ [U2,"Learning apps can identify a student’s strengths and weaknesses and adjust the lessons, so that each student can learn at their own ___.",["peace|place|pace|pack","C"]],
+ [U2,"Companies use AI to analyze customer behavior, which helps them offer products and services that are ___ to customers’ needs.",["tailored|trailed|tackled|tolerated","A"]],
+ [U2,"As AI systems replace humans in many types of work, large numbers of workers may be ___.",["unexpected|unexplained|undeveloped|unemployed","D"]],
+ [U2,"If people let AI do their thinking for them, it may erode their ___ thinking and independent thinking.",["typical|critical|medical|physical","B"]],
+ [U2,"Many students have become over-___ on AI tools. Instead of trying to solve a problem on their own, they type the question into a chatbot and copy the answer.",["reliant|reliable|relevant|religious","A"]],
+ [U2,"Accepting AI answers without questioning them may prevent students from developing their own ___ skills.",["seasoning|reckoning|ripening|reasoning","D"]],
+ [U2,"AI raises serious ___ concerns, because companies often collect personal information about users, such as their location, search history, and online activity.",["ethnic|electrical|ethical|identical","C"]],
+ [U2,"Users’ personal data is sometimes shared with or sold to third parties, such as advertising companies, without users’ knowledge or clear ___.",["content|contest|concept|consent","D"]],
+ [U2,"If there is not enough human ___, AI systems may lead to unfair treatment and affect people’s lives.",["superstition|supervision|superstar|subdivision","B"]],
+ [U4,"There are several main causes of water pollution, including agricultural activities, the improper ___ of waste, and oil spills.",["proposal|display|disposal|dismissal","C"]],
+ [U4,"Many farmers use large amounts of pesticides and chemical fertilizers to protect their crops and increase their ___.",["shields|yields|yells|years","B"]],
+ [U4,"When it rains, farm chemicals are washed off the fields into nearby rivers and lakes, and some of them ___ into the soil and reach the groundwater.",["speak|smoke|soak|sock","C"]],
+ [U4,"If animal waste from (a) ___ farms is not treated properly, it can flow into waterways and (b) ___ them with harmful bacteria.",["livestock|lifestyle|livelihood|lifeguard","A"],["contemplate|concentrate|contaminate|contribute","C"]],
+ [U4,"Some factories ___ their industrial waste directly into rivers instead of treating it properly.",["jump|dump|bump|damp","B"]],
+ [U4,"Rubbish thrown onto river banks or into coastal waters releases ___ substances and plastic particles that pollute the environment.",["topic|tonic|tactic|toxic","D"]],
+ [U4,"When plastic waste enters the sea via waterways, sea animals can eat it or get ___ in it, which destroys ecosystems.",["entangled|entitled|entertained|enlightened","A"]],
+ [U4,"Oil spills destroy ocean wildlife and damage ___ ecosystems, and it may take many years for these areas to recover.",["marital|manual|marine|margin","C"]],
+ [U4,"Since oil does not mix with water, it spreads across the ___ and forms a thick layer.",["service|surgery|surplus|surface","D"]],
+ [U4,"To reduce water pollution, governments can support farmers in switching to ___ fertilizers and natural methods of pest control.",["organized|organic|original|ordinary","B"]],
+ [U4,"Factories should be required to treat their wastewater before releasing it into rivers, and those that break the rules should face heavy ___.",["fines|finds|fires|files","A"]],
+ [U4,"Environmental laws only work if they are properly ___, so authorities also need to carry out regular inspections.",["engaged|enlarged|enforced|enjoyed","C"]],
+ [U4,"Public ___ campaigns can help people understand how their rubbish ends up polluting rivers and the sea.",["awareness|fairness|weariness|illness","A"]],
+ [U4,"Since accidents at sea cannot always be avoided, governments and companies should prepare ___ plans and equipment for oil spills.",["emergence|emergency|urgently|energetic","B"]],
+ [U4,"Oil spills should be contained and ___ as quickly as possible. The faster the oil is cleaned up, the less damage it will cause to wildlife.",["reviewed|reserved|removed|renewed","C"]],
+ [U6,"In a traditional classroom, teachers can see when a student is ___ and give instant feedback and support.",["struggling|smuggling|snuggling|juggling","A"]],
+ [U6,"When teachers help individual students and correct their mistakes straight away, students feel that their needs are ___ to.",["captured|created|catered|carried","C"]],
+ [U6,"Face-to-face interaction makes it easier for students to ___ on projects, share ideas and learn from one another.",["celebrate|calibrate|commemorate|collaborate","D"]],
+ [U6,"Being part of a class gives students a sense of ___ and encouragement, which can give them motivation.",["utility|unity|university|unit","B"]],
+ [U6,"Classrooms provide ___ learning and an easy-to-follow schedule, so students know when and where their lessons take place.",["structured|obstructed|constructed|destroyed","A"]],
+ [U6,"In traditional classrooms, students are regularly reminded of ___, which is especially helpful for those who find it hard to manage their time on their own.",["headlines|hotlines|outlines|deadlines","D"]],
+ [U6,"Online education offers greater (a) ___ and convenience for learners, because lessons can be (b) ___ at any time.",["visibility|flexibility|credibility|disability","B"],["assessed|accepted|accessed|addressed","C"]],
+ [U6,"Online courses allow people to work full time while studying, so they can improve their ___ without giving up their job.",["quotations|quantities|qualifications|classifications","C"]],
+ [U6,"Each student absorbs knowledge at a different rate. With online learning, students can study at their own ___.",["place|pace|peace|pack","B"]],
+ [U6,"Online students can take breaks to suit their needs, or ___ up their learning to complete a course sooner.",["speed|spend|spell|spread","A"]],
+ [U6,"Online students can skip or fast-forward a lesson. If any part is unclear, they can ___ it and study again until they understand.",["rewrite|rewire|reward|rewatch","D"]],
+ [U6,"In a traditional class, everyone moves at the same speed. Teachers can only “teach to the middle”, which means teaching at a level that suits average students. ___ students may find the lesson too slow, while lagging students find it too fast. Online courses can solve that problem.",["Advised|Adjusted|Advanced|Addicted","C"]],
+ [U6,"Online learning is usually cost-___. Students do not have to pay for travel or accommodation, and course fees are often lower than those of traditional programmes.",["effective|affected|objective|selective","A"]],
+ [U6,"Online courses offer more ___ methods of learning, such as videos, quizzes and discussion forums.",["reverse|adverse|diverse|divorce","C"]],
+ [U6,"Online learning helps make education more (a) ___. Students in (b) ___ or rural areas who cannot go to school can still join online classes.",["accidental|accountable|admirable|accessible","D"],["remote|remade|removed|promoted","A"]],
+ [U6,"Thanks to online learning, students in Vietnam can ___ a course from a university in the US.",["intend|attend|pretend|extend","B"]]
+].map(([section,text,...parts],i)=>({n:i+1,section,text,parts:parts.map(([o,key])=>({opts:o.split("|"),key}))}));
+
+const app = document.getElementById("app"), SAVE = "units-1-2-4-6-quiz";
+const fresh = () => ({screen:"start",name:"",cls:"",mode:"instant",order:Q.map((_,i)=>i),pos:0,ans:{},checked:{},warn:false});
+let S = fresh();
+try { const saved = JSON.parse(localStorage.getItem(SAVE)); if (saved && saved.order) S = saved; } catch(e){}
+const save = () => { try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch(e){} };
+
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const picked = (qi,p) => (S.ans[qi] && S.ans[qi][p]) || "";
+const complete = qi => Q[qi].parts.every((pt,p)=>picked(qi,p).length===pt.key.length);
+const points = qi => Q[qi].parts.reduce((t,pt,p)=>t+[...picked(qi,p)].filter(l=>pt.key.includes(l)).length,0);
+const max = qi => Q[qi].parts.reduce((t,pt)=>t+pt.key.length,0);
+const sum = (list,f) => list.reduce((t,x)=>t+f(x),0);
+const word = (pt,l) => pt.opts[LETTERS.indexOf(l)];
+
+function sentence(qi, show){
+  // One entry per gap, in order
+  const slots = Q[qi].parts.flatMap((pt,p)=>[...pt.key].map((_,j)=>({pt,l:picked(qi,p)[j]})));
+  let g = 0;
+  return esc(Q[qi].text).replace(/___([.,]?)/g,(_,punct)=>{
+    const {pt,l} = slots[g++];
+    const c = show && l ? (pt.key.includes(l)?" right":" wrong") : "";
+    return `<span style="white-space:nowrap"><span class="gap${c}">${l?esc(word(pt,l)):'<span aria-label="blank">&nbsp;</span>'}</span>${punct}</span>`;
+  });
+}
+
+// Sends the first full attempt to the teacher's sheet. Retries of mistakes are not sent.
+function makeResult(){
+  const all = Q.map((_,i)=>i);
+  return {
+    id: Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10),
+    tab: SHEET_TAB, quiz: document.title, name: S.name, cls: S.cls,
+    score: sum(all,points), total: sum(all,max),
+    parts: [U1,U2,U4,U6].map(s=>{ const l = all.filter(x=>Q[x].section===s); return `${s}: ${sum(l,points)}/${sum(l,max)}`; }).join("; "),
+    minutes: S.began ? Math.round((Date.now()-S.began)/60000) : 0,
+    mode: S.mode==="instant" ? "After each question" : "At the end",
+    mistakes: all.flatMap(x=>Q[x].parts.map((pt,p)=>{
+      const l = [...picked(x,p)], bad = l.filter(c=>!pt.key.includes(c)).map(c=>word(pt,c)), missing = pt.key.length-l.length;
+      if (missing) bad.push(l.length ? `${missing} missing` : "no answer");
+      return bad.length ? `${Q[x].n}${Q[x].parts.length>1?"ab"[p]:""} (${bad.join(", ")})` : "";
+    })).filter(Boolean).join(", ")
+  };
+}
+let sending = false;
+function showSent(){
+  const el = document.getElementById("sent");
+  if (!el || !S.payload) return;
+  el.className = "note"+(S.sent?" good":sending?"":" bad");
+  el.innerHTML = S.sent ? "Your result has been sent to your teacher." : sending ? "Sending your result to your teacher…"
+    : 'Your result has not been sent. Check your internet connection. <button class="btn" id="resend">Send again</button>';
+  const b = document.getElementById("resend");
+  if (b) b.onclick = send;
+}
+async function send(){
+  if (sending || S.sent || !S.payload) return;
+  const payload = S.payload, stop = new AbortController(), timer = setTimeout(()=>stop.abort(),40000);
+  let ok = false;
+  sending = true; showSent();
+  try {
+    // A plain-text body lets the browser post to Apps Script without a preflight request
+    const r = await fetch(SHEET_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),signal:stop.signal});
+    ok = (await r.json()).ok === true;
+  } catch(e){}
+  clearTimeout(timer);
+  sending = false;
+  if (S.payload && S.payload.id===payload.id){ S.sent = ok; save(); }
+  showSent();
+}
+
+function render(focus){
+  save();
+  ({start,quiz,results})[S.screen]();
+  const el = focus && app.querySelector(focus);
+  if (el) el.focus({preventScroll:focus.startsWith("[data-opt")});
+}
+
+function start(){
+  app.innerHTML = `<form class="card" id="f">
+    <h1 tabindex="-1">Units 1, 2, 4 and 6: vocabulary test</h1>
+    <p>58 questions, 61 points. Choose the best answer for each gap.</p>
+    <div class="fields">
+      <label>Name<input id="name" autocomplete="off" maxlength="100" ${SHEET_URL?"required pattern=\".*\\S.*\" title=\"Enter your name\"":""} value="${esc(S.name)}"></label>
+      <label>Class<input id="cls" autocomplete="off" maxlength="50" value="${esc(S.cls)}"></label>
+    </div>
+    <fieldset><legend>When do you want to see the answers?</legend>
+      <label class="mode"><input type="radio" name="mode" value="instant" ${S.mode==="instant"?"checked":""}><div>After each question<span>Check your answer, then move on. Checked answers can’t be changed.</span></div></label>
+      <label class="mode"><input type="radio" name="mode" value="end" ${S.mode==="end"?"checked":""}><div>At the end<span>Go back and change answers until you finish.</span></div></label>
+    </fieldset>
+    ${SHEET_URL?'<p class="muted">When you finish, your name, class, score and mistakes will be sent to your teacher.</p>':""}
+    <button class="btn main">Start</button></form>`;
+  document.getElementById("f").onsubmit = e => {
+    e.preventDefault();
+    S = {...fresh(),screen:"quiz",began:Date.now(),name:document.getElementById("name").value.trim(),cls:document.getElementById("cls").value.trim(),mode:app.querySelector("[name=mode]:checked").value};
+    render(".sentence");
+  };
+}
+
+function quiz(){
+  const qi = S.order[S.pos], q = Q[qi], instant = S.mode==="instant", show = !!S.checked[qi];
+  const last = S.pos===S.order.length-1, multi = q.parts[0].key.length>1;
+  const cells = S.order.map((x,i)=>{
+    const c = S.checked[x] ? (points(x)===max(x)?"right":"wrong") : complete(x) ? "done" : "";
+    const state = {right:"correct",wrong:"incorrect",done:"answered","":"not answered"}[c];
+    return `<button class="${c}${i===S.pos?" here":""}" data-go="${i}" ${instant&&!S.checked[x]&&i!==S.pos&&!(i>0&&S.checked[S.order[i-1]])?"disabled":""} aria-label="Question ${Q[x].n}, ${state}" title="Question ${Q[x].n}"${i===S.pos?' aria-current="step"':""}><i></i></button>`;
+  });
+  // One progress row per unit
+  const bar = [U1,U2,U4,U6].map(s=>cells.filter((_,i)=>Q[S.order[i]].section===s).join("")).filter(Boolean).map(r=>`<div class="bar">${r}</div>`).join("");
+  const parts = q.parts.map((pt,p)=>{
+    const mine = picked(qi,p), full = multi && mine.length===pt.key.length;
+    return `<fieldset><legend>${multi?`Choose four answers, in any order (${mine.length} of 4 chosen)`:q.parts.length>1?`Gap (${"ab"[p]})`:"Choose one answer"}</legend><div class="opts">${pt.opts.map((o,i)=>{
+      const l = LETTERS[i], on = mine.includes(l), ok = pt.key.includes(l);
+      const c = show ? (ok?"right":on?"wrong":"") : "";
+      const tag = c==="right" ? (on?"✓ Correct":"Correct answer") : c==="wrong" ? "✗ Your answer" : "";
+      return `<button type="button" class="opt ${c}" data-opt="${p}${l}" aria-pressed="${on}" ${show||(full&&!on)?"disabled":""}><span class="k">${l}</span><span>${esc(o)}</span>${tag?`<span class="tag">${tag}</span>`:""}</button>`;
+    }).join("")}</div></fieldset>`;
+  }).join("");
+  let note = "", cls = "";
+  if (show){
+    const got = points(qi), m = max(qi);
+    cls = got===m?"good":"bad";
+    note = got===m ? "Correct." : m===1 ? "Not quite. The correct answer is marked." : `You got ${got} of ${m}. The correct answers are marked.`;
+  } else if (S.warn){
+    const left = S.order.filter(x=>!complete(x)).length;
+    if (left){ cls="bad"; note = `${left} question${left>1?"s are":" is"} not finished. Press Finish again to submit anyway.`; }
+  }
+  const main = instant && !show ? "Check" : last ? (instant?"See results":"Finish") : "Next";
+  const seen = S.order.filter(x=>S.checked[x]);
+  app.innerHTML = `<div class="top"><span><b>Question ${q.n}</b>${S.order.length<Q.length?` (${S.pos+1} of ${S.order.length} to retry)`:` of ${Q.length}`}</span><span>${instant?`Score: ${sum(seen,points)} / ${sum(seen,max)}`:`${S.order.filter(complete).length} answered`}</span></div>
+    <div class="bars">${bar}</div>
+    <section class="card"><p class="muted">${q.section}</p>
+    <p class="sentence" tabindex="-1">${sentence(qi,show)}</p>${parts}
+    <p class="note ${cls}" role="status">${note}</p>
+    <div class="row"><button class="btn" id="back" ${S.pos?"":"disabled"}>Back</button><button class="btn main" id="main" ${instant&&!show&&!complete(qi)?"disabled":""}>${main}</button></div></section>`;
+  app.querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>choose(+b.dataset.opt[0],b.dataset.opt[1]));
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(+b.dataset.go));
+  document.getElementById("back").onclick = ()=>go(S.pos-1);
+  document.getElementById("main").onclick = advance;
+}
+
+function choose(p,l){
+  const qi = S.order[S.pos], pt = Q[qi].parts[p];
+  if (S.checked[qi] || !pt || LETTERS.indexOf(l)>=pt.opts.length) return;
+  const a = S.ans[qi] = S.ans[qi] || Q[qi].parts.map(()=>""), cur = a[p];
+  if (pt.key.length===1) a[p] = l;
+  else if (cur.includes(l)) a[p] = cur.replace(l,"");
+  else if (cur.length<pt.key.length) a[p] = cur+l;
+  S.warn = false;
+  render(`[data-opt="${p}${l}"]`);
+}
+function go(i){ S.pos = i; S.warn = false; render(".sentence"); }
+function advance(){
+  const qi = S.order[S.pos];
+  if (S.mode==="instant" && !S.checked[qi]){
+    if (!complete(qi)) return;
+    S.checked[qi] = true; return render("#main");
+  }
+  if (S.pos<S.order.length-1) return go(S.pos+1);
+  if (S.mode==="end" && !S.warn && S.order.some(x=>!complete(x))){ S.warn = true; return render("#main"); }
+  S.screen = "results"; render("h1");
+}
+
+function results(){
+  const retry = S.order.length<Q.length, got = sum(S.order,points), tot = sum(S.order,max);
+  const wrong = S.order.filter(x=>points(x)<max(x));
+  const who = [S.name,S.cls].filter(Boolean).map(esc).join(", ");
+  if (SHEET_URL && !S.payload){ S.payload = makeResult(); save(); }
+  const secs = [U1,U2,U4,U6].map(s=>[s,S.order.filter(x=>Q[x].section===s)]).filter(([,l])=>l.length);
+  app.innerHTML = `<section class="card"><h1 tabindex="-1">${retry?"Retry results":"Your results"}</h1>${who?`<p class="muted">${who}</p>`:""}
+    <div class="score">${got} <small>/ ${tot}</small></div>
+    ${secs.map(([s,l])=>`<p style="margin:0 0 4px">${s}: <strong>${sum(l,points)} / ${sum(l,max)}</strong></p>`).join("")}
+    ${S.payload?'<p class="note" id="sent" role="status" style="margin-top:20px"></p>':""}
+    <div class="row" style="justify-content:flex-start;margin-top:24px">${wrong.length?'<button class="btn main" id="retry">Retry mistakes</button>':""}<button class="btn" id="again">Start again</button><button class="btn" id="print">Print</button></div>
+    ${wrong.length?`<h2>Questions to review</h2><ul class="miss">${wrong.map(x=>`<li><div>${Q[x].n}. ${esc(Q[x].text).replace(/___/g,"______")}</div>${Q[x].parts.map((pt,p)=>{
+      const mine = [...picked(x,p)], name = Q[x].parts.length>1?`(${"ab"[p]}) `:"";
+      const yours = mine.length?mine.map(l=>pt.key.includes(l)?`<b>${esc(word(pt,l))}</b>`:`<s>${esc(word(pt,l))}</s>`).join(", "):"no answer";
+      return `<div>${name}Your answer: ${yours}. Correct: <b>${[...pt.key].map(l=>esc(word(pt,l))).join(", ")}</b></div>`;
+    }).join("")}</li>`).join("")}</ul>`:'<h2>Every answer is correct.</h2>'}</section>`;
+  if (wrong.length) document.getElementById("retry").onclick = ()=>{ S = {...S,screen:"quiz",order:wrong,pos:0,ans:{},checked:{},warn:false}; render(".sentence"); };
+  document.getElementById("again").onclick = ()=>{ S = {...fresh(),name:S.name,cls:S.cls,mode:S.mode}; render("h1"); };
+  document.getElementById("print").onclick = ()=>print();
+  showSent(); send();
+}
+
+// Keyboard: letters choose an option, Enter moves on
+document.addEventListener("keydown",e=>{
+  if (S.screen!=="quiz" || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (e.key==="Enter"){
+    if (e.target.tagName==="BUTTON" && !e.target.dataset.opt) return;
+    e.preventDefault(); advance(); return;
+  }
+  const l = e.key.toUpperCase();
+  if (l.length!==1 || !LETTERS.includes(l)) return;
+  const qi = S.order[S.pos], empty = Q[qi].parts.findIndex((_,p)=>!picked(qi,p));
+  const focused = e.target.dataset && e.target.dataset.opt ? +e.target.dataset.opt[0] : 0;
+  choose(empty>=0 && Q[qi].parts.length>1 ? empty : focused, l);
+});
+render();
+</script>
+</body>
+</html>
